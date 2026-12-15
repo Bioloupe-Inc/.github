@@ -1,0 +1,27 @@
+name: Bug
+description: Something is broken or behaves wrongly.
+title: "<what breaks, and where; about 10 words>"
+type: Bug
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: One or two sentences. What breaks, where, for whom, how often.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: Expected against actual, the exact error quoted, a link to the run, log or screenshot, and how to reproduce it. Write "unknown" for anything not checked.
+    validations:
+      required: true
+  - type: textarea
+    id: done
+    attributes:
+      label: Done when
+      value: |
+        - [ ] <the test, query or check that shows it is fixed>
+    validations:
+      required: true

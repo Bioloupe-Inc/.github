@@ -1,0 +1,25 @@
+name: Feature
+description: New coverage or a new capability.
+title: "<what someone can do when this closes; about 10 words>"
+type: Feature
+body:
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal
+      description: Who needs it and what they can do once it exists. Intent, not a design.
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope
+      description: What it covers and what it leaves out.
+  - type: textarea
+    id: done
+    attributes:
+      label: Done when
+      value: |
+        - [ ] <what someone can see or run that shows it works>
+    validations:
+      required: true

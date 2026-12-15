@@ -1,0 +1,43 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Bioloupe's shared Renovate policy. A repository extends it with local>Bioloupe-Inc/.github:renovate-config and adds only the rules that are its own.",
+  "timezone": "Europe/Tirane",
+  "schedule": ["* * 1 * *"],
+  "minimumReleaseAge": "7 days",
+  "dependencyDashboard": { "enabled": false },
+  "rebaseWhen": "conflicted",
+  "labels": ["dependencies"],
+  "osvVulnerabilityAlerts": true,
+  "vulnerabilityAlerts": {
+    "enabled": true,
+    "groupName": "Security updates",
+    "groupSlug": "security-updates",
+    "minimumReleaseAge": null,
+    "schedule": ["at any time"],
+    "addLabels": ["security"]
+  },
+  "lockFileMaintenance": {
+    "enabled": true,
+    "automerge": true,
+    "schedule": ["* * 1 * *"]
+  },
+  "packageRules": [
+    {
+      "description": "Routine updates arrive together as one PR on the 1st of the month",
+      "matchUpdateTypes": ["minor", "patch", "digest", "pin", "pinDigest"],
+      "groupName": "Monthly dependency updates",
+      "groupSlug": "monthly-dependency-updates"
+    },
+    {
+      "description": "Routine updates merge themselves once the repository's PR checks pass; a repository with no PR checks never automerges",
+      "matchUpdateTypes": ["minor", "patch", "digest", "pin", "pinDigest"],
+      "automerge": true,
+      "automergeType": "pr"
+    },
+    {
+      "description": "Majors come one PR each and wait for a person",
+      "matchUpdateTypes": ["major"],
+      "automerge": false
+    }
+  ]
+}
